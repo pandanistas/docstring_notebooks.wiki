@@ -1,4 +1,9 @@
+**Should we fix docstrings that are found in .pyx files?**
+
+Yes, docstrings in Cython files (pyx) also need fixing. They are rendered in the documentation in the same exact way. The only difference is that after fixing them, you need to compile pandas for the script to validate the latest version. It's the compiled version of the fixating which is validated. 
+
 **How do you check whether the reported error is a false positive or not?**
+
 Sometimes the validation script reports errors that turn out to be false positives. There are a few reasons why it happens. One of the most often is that the script obtains the wrong object and thus reports the docstring contained in Python instead of pandas. For example, if you want to check whether the reported errors of `pandas.tseries.offsets.DateOffset.normalize` are false positives or not, you can verify this by running:
 
 ```
