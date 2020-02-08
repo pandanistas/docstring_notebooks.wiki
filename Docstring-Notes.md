@@ -291,6 +291,16 @@ None:None:PR02:pandas.core.groupby.DataFrameGroupBy.tshift:Unknown parameters {'
 ```
 I found `tshift` in `pandas/core/generic.py:8923` but it looks like they already have parameters?
 
+
+# PR07: Parameter description should finish with "."
+## Possible false positives
+Parameters ending with `deprecated`
+```
+    truediv : bool, optional
+        Whether to use true division, like in Python >= 3.
+        deprecated:: 1.0.0
+```
+
 # SA04: Missing description for see also
 ## Bad
 ```python
