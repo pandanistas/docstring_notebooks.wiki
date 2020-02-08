@@ -328,17 +328,30 @@ I found `tshift` in `pandas/core/generic.py:8923` but it looks like they already
 
 ## Good
 ```python
-def min(self, axis=None, skipna=True, *args, **kwargs):
+def mean(self, skipna=True):
         """
-        Return the minimum value of the Array or minimum along
-        an axis.
+        Return the mean value of the Array.
+
+        .. versionadded:: 0.25.0
+
+        Parameters
+        ----------
+        skipna : bool, default True
+            Whether to ignore any NaT elements.
+
+        Returns
+        -------
+        scalar
+            Timestamp or Timedelta.
 
         See Also
         --------
-        numpy.ndarray.min
-        Index.min : Return the minimum value in an Index.
-        Series.min : Return the minimum value in a Series.
+        numpy.ndarray.mean : Returns the average of array elements along a given axis.
+        Series.mean : Return the mean value in a Series.
+
+        Notes
+        -----
+        mean is only defined for Datetime and Timedelta dtypes, not for Period.
         """
-      pass
 ```
 
