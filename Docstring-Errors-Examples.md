@@ -270,10 +270,213 @@ def astype(self, dtype, copy=True, errors="raise", **kwargs):
 	...
 ```
 
-# PR07: Parameter description should finish with "."
+# PR06: Parameter "{param_name}" type should use "{right_type}" instead of "{wrong_type}"
+
+## Bad
+
+The code below would output an error "Parameter 'path' type should use 'str' instead of 'string'.
+
+```python
+def read_spss(
+    path: Union[str, Path],
+    usecols: Optional[Sequence[str]] = None,
+    convert_categoricals: bool = True,
+) -> DataFrame:
+    """
+    Load an SPSS file from the file path, returning a DataFrame.
+
+    .. versionadded:: 0.25.0
+
+    Parameters
+    ----------
+    path : string or Path
+        File path.
+    usecols : list-like, optional
+        Return a subset of the columns. If None, return all columns.
+    convert_categoricals : bool, default is True
+        Convert categorical columns into pd.Categorical.
+
+    Returns
+    -------
+    DataFrame
+    """
+```
+
+## Good
+```python
+def read_spss(
+    path: Union[str, Path],
+    usecols: Optional[Sequence[str]] = None,
+    convert_categoricals: bool = True,
+) -> DataFrame:
+    """
+    Load an SPSS file from the file path, returning a DataFrame.
+
+    .. versionadded:: 0.25.0
+
+    Parameters
+    ----------
+    path : str or Path
+        File path.
+    usecols : list-like, optional
+        Return a subset of the columns. If None, return all columns.
+    convert_categoricals : bool, default is True
+        Convert categorical columns into pd.Categorical.
+
+    Returns
+    -------
+    DataFrame
+    """
+```
+
+# PR07: 
+In the example below, the parameter `axis` is missing a description:
+
+## Bad
+```python
+def _get_counts_nanvar(
+    value_counts: Tuple[int],
+    mask: Optional[np.ndarray],
+    axis: Optional[int],
+    ddof: int,
+    dtype=float,
+) -> Tuple[Union[int, np.ndarray], Union[int, np.ndarray]]:
+    """ Get the count of non-null values along an axis, accounting
+    for degrees of freedom.
+
+    Parameters
+    ----------
+    values_shape : Tuple[int]
+        shape tuple from values ndarray, used if mask is None
+    mask : Optional[ndarray[bool]]
+        locations in values that should be considered missing
+    axis : Optional[int]
+    ddof : int
+        degrees of freedom
+    dtype : type, optional
+        type to use for count
+
+    Returns
+    -------
+    count : scalar or array
+    d : scalar or array
+    """
+```
+## Good
+```python
+def _get_counts_nanvar(
+    value_counts: Tuple[int],
+    mask: Optional[np.ndarray],
+    axis: Optional[int],
+    ddof: int,
+    dtype=float,
+) -> Tuple[Union[int, np.ndarray], Union[int, np.ndarray]]:
+    """ Get the count of non-null values along an axis, accounting
+    for degrees of freedom.
+
+    Parameters
+    ----------
+    values_shape : Tuple[int]
+        shape tuple from values ndarray, used if mask is None
+    mask : Optional[ndarray[bool]]
+        locations in values that should be considered missing
+    axis : Optional[int]
+        axis to count along
+    ddof : int
+        degrees of freedom
+    dtype : type, optional
+        type to use for count
+
+    Returns
+    -------
+    count : scalar or array
+    d : scalar or array
+    """
+```
+
+# PR08: Parameter "{param_name}" description should start with a "capital letter"
+
+## Bad
+The description of the parameter `axis` does not start with a capital letter:
+```python
+def take_nd(
+    arr, indexer, axis: int = 0, out=None, fill_value=np.nan, allow_fill: bool = True
+):
+    """
+    Specialized Cython take which sets NaN values in one pass
+
+    This dispatches to ``take`` defined on ExtensionArrays. It does not
+    currently dispatch to ``SparseArray.take`` for sparse ``arr``.
+
+    Parameters
+    ----------
+    arr : array-like
+        Input array.
+    indexer : ndarray
+        1-D array of indices to take, subarrays corresponding to -1 value
+        indices are filed with fill_value
+    axis : int, default 0
+        axis to take from
+    out : ndarray or None, default None
+        Optional output array, must be appropriate type to hold input and
+        fill_value together, if indexer has any -1 value entries; call
+        maybe_promote to determine this type for any fill_value
+    fill_value : any, default np.nan
+        Fill value to replace -1 values with
+    allow_fill : boolean, default True
+        If False, indexer is assumed to contain no -1 values so no filling
+        will be done.  This short-circuits computation of a mask.  Result is
+        undefined if allow_fill == False and -1 is present in indexer.
+
+    Returns
+    -------
+    subarray : array-like
+        May be the same type as the input, or cast to an ndarray.
+    """
+```
+
+## Good
+```python
+def take_nd(
+    arr, indexer, axis: int = 0, out=None, fill_value=np.nan, allow_fill: bool = True
+):
+    """
+    Specialized Cython take which sets NaN values in one pass
+
+    This dispatches to ``take`` defined on ExtensionArrays. It does not
+    currently dispatch to ``SparseArray.take`` for sparse ``arr``.
+
+    Parameters
+    ----------
+    arr : array-like
+        Input array.
+    indexer : ndarray
+        1-D array of indices to take, subarrays corresponding to -1 value
+        indices are filed with fill_value
+    axis : int, default 0
+        Axis to take from
+    out : ndarray or None, default None
+        Optional output array, must be appropriate type to hold input and
+        fill_value together, if indexer has any -1 value entries; call
+        maybe_promote to determine this type for any fill_value
+    fill_value : any, default np.nan
+        Fill value to replace -1 values with
+    allow_fill : boolean, default True
+        If False, indexer is assumed to contain no -1 values so no filling
+        will be done.  This short-circuits computation of a mask.  Result is
+        undefined if allow_fill == False and -1 is present in indexer.
+
+    Returns
+    -------
+    subarray : array-like
+        May be the same type as the input, or cast to an ndarray.
+    """
+```
+
+# PR09: Parameter description should finish with "."
 ## Possible false positives
 Parameters ending with `deprecated`
-```
+```python
     truediv : bool, optional
         Whether to use true division, like in Python >= 3.
         deprecated:: 1.0.0
