@@ -329,7 +329,7 @@ def read_spss(
     """
 ```
 
-# PR07: 
+# PR07: Parameter "{param_name}" has no description
 In the example below, the parameter `axis` is missing a description:
 
 ## Bad
