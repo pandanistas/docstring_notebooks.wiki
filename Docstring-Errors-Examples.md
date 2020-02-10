@@ -474,12 +474,178 @@ def take_nd(
 ```
 
 # PR09: Parameter description should finish with "."
+
+## Bad
+
+The description of the parameter `axis` does not finish with ".":
+```python
+def cumsum(self, axis=0, *args, **kwargs):
+        """
+        Cumulative sum of non-NA/null values.
+
+        When performing the cumulative summation, any non-NA/null values will
+        be skipped. The resulting SparseArray will preserve the locations of
+        NaN values, but the fill value will be `np.nan` regardless.
+
+        Parameters
+        ----------
+        axis : int or None
+            Axis over which to perform the cumulative summation. If None,
+            perform cumulative summation over flattened array
+
+        Returns
+        -------
+        cumsum : SparseArray
+        """
+```
+
+## Good
+```python
+def cumsum(self, axis=0, *args, **kwargs):
+        """
+        Cumulative sum of non-NA/null values.
+
+        When performing the cumulative summation, any non-NA/null values will
+        be skipped. The resulting SparseArray will preserve the locations of
+        NaN values, but the fill value will be `np.nan` regardless.
+
+        Parameters
+        ----------
+        axis : int or None
+            Axis over which to perform the cumulative summation. If None,
+            perform cumulative summation over flattened array.
+
+        Returns
+        -------
+        cumsum : SparseArray
+        """
+```
+
 ## Possible false positives
 Parameters ending with `deprecated`
 ```python
     truediv : bool, optional
         Whether to use true division, like in Python >= 3.
         deprecated:: 1.0.0
+```
+
+# RT02: The first line of the Returns section should contain only the type, unless multiple values are being returned
+
+## Bad
+
+The first line of the Returns section should contain only the type:
+
+```python
+def is_overlapping(self):
+        """
+        Return True if the IntervalIndex has overlapping intervals, else False.
+
+        Two intervals overlap if they share a common point, including closed
+        endpoints. Intervals that only have an open endpoint in common do not
+        overlap.
+
+        .. versionadded:: 0.24.0
+
+        Returns
+        -------
+        bool : Boolean indicating if the IntervalIndex has overlapping intervals.
+```
+
+## Good
+
+```python
+def is_overlapping(self):
+        """
+        Return True if the IntervalIndex has overlapping intervals, else False.
+
+        Two intervals overlap if they share a common point, including closed
+        endpoints. Intervals that only have an open endpoint in common do not
+        overlap.
+
+        .. versionadded:: 0.24.0
+
+        Returns
+        -------
+        bool
+            Boolean indicating if the IntervalIndex has overlapping intervals.
+```
+
+# RT03
+## Bad
+```python
+def is_overlapping(self):
+        """
+        Return True if the IntervalIndex has overlapping intervals, else False.
+
+        Two intervals overlap if they share a common point, including closed
+        endpoints. Intervals that only have an open endpoint in common do not
+        overlap.
+
+        .. versionadded:: 0.24.0
+
+        Returns
+        -------
+        bool
+```
+## Good
+
+```python
+def is_overlapping(self):
+        """
+        Return True if the IntervalIndex has overlapping intervals, else False.
+
+        Two intervals overlap if they share a common point, including closed
+        endpoints. Intervals that only have an open endpoint in common do not
+        overlap.
+
+        .. versionadded:: 0.24.0
+
+        Returns
+        -------
+        bool
+            Boolean indicating if the IntervalIndex has overlapping intervals.
+```
+
+# YD01: No Yields section found
+
+## Bad
+
+```python
+def __iter__(self):
+        """
+        Return an iterator over the boxed values
+        """
+        ...
+        for i in range(chunks):
+            start_i = i * chunksize
+            end_i = min((i + 1) * chunksize, length)
+            converted = tslib.ints_to_pydatetime(
+                data[start_i:end_i], tz=self.tz, freq=self.freq, box="timestamp"
+            )
+            for v in converted:
+                yield v
+```
+
+## Good
+
+```python
+def __iter__(self):
+        """
+        Return an iterator over the boxed values
+
+        Yields
+        ------
+        tstamp : Timestamp
+        """
+        ...
+        for i in range(chunks):
+            start_i = i * chunksize
+            end_i = min((i + 1) * chunksize, length)
+            converted = tslib.ints_to_pydatetime(
+                data[start_i:end_i], tz=self.tz, freq=self.freq, box="timestamp"
+            )
+            for v in converted:
+                yield v
 ```
 
 # SA04: Missing description for see also
@@ -541,3 +707,6 @@ def mean(self, skipna=True):
         """
 ```
 
+# EX02: Examples do not pass tests:\n{doctest_log}
+
+# EX03: flake8 error: {error_code} {error_message}{times_happening}
