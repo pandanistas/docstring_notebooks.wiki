@@ -5,6 +5,7 @@ Historically, there was no validation on how docstrings were written. Some conve
 For the last two years, we've been implementing all sorts of validations to make sure every class, method, function and attribute is correctly documented.
 
 **Where can I find the list of validations?**
+You can find the list of validations in the table below, while you can view the Good & Bad examples of each error in this [page](https://github.com/pandanistas/docstring_notebooks/wiki/Docstring-Errors-Examples).
 | Error Code | Error Description                                                                                                                                                                                   | Is Completely Validated? |
 |------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------|
 | GL01       | Docstring text (summary) should start in the line immediately after the opening quotes (not in the same line, or leaving a blank line in between                                                    | No                       |
