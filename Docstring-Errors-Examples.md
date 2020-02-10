@@ -3,10 +3,16 @@
 - [GL08: The object does not have a docstring](#gl08-the-object-does-not-have-a-docstring)
 - [SS06: Summary should fit in a single line](#ss06-summary-should-fit-in-a-single-line)
 - [ES01: No extended summary found](#es01-no-extended-summary-found)
-- [PR01: Parameters {missing_params} not documented](#pr01-parameters-missing-params--not-documented)
-- [PR02: Unknown parameters {unknown_params}](#pr02--unknown-parameters--unknown-params-)
-- [PR07: Parameter description should finish with "."](#pr07--parameter-description-should-finish-with---)
-- [SA04: Missing description for see also](#sa04--missing-description-for-see-also)
+- [PR01: Parameters {missing_params} not documented](#pr01-parameters-missing_params-not-documented)
+- [PR02: Unknown parameters {unknown_params}](#pr02-unknown-parameters-unknown_params)
+- [PR06: Parameter "{param_name}" type should use "{right_type}" instead of "{wrong_type}"](#pr06-parameter-param_name-type-should-use-right_type-instead-of-wrong_type)
+- [PR07: Parameter description should finish with "."](#pr07-parameter-param_name-has-no-description)
+- [PR08: Parameter "{param_name}" description should start with a "capital letter"](#pr08-parameter-param_name-description-should-start-with-a-capital-letter)
+- [PR09: Parameter description should finish with "."](#pr09-parameter-description-should-finish-with-)
+- [RT02: The first line of the Returns section should contain only the type, unless multiple values are being returned](#rt02-the-first-line-of-the-returns-section-should-contain-only-the-type-unless-multiple-values-are-being-returned)
+- [RT03: The first line of the Returns section should contain only the type, unless multiple values are being returned](#rt03-return-value-has-no-description)
+- [YD01: No Yields section found](#yd01-no-yields-section-found)
+- [SA04: Missing description for see also](#sa04-missing-description-for-see-also)
 
 # GL01: Docstring text (summary) should start in the line immediately after the opening quotes (not in the same line, or leaving a blank line in between)
 
@@ -570,7 +576,7 @@ def is_overlapping(self):
             Boolean indicating if the IntervalIndex has overlapping intervals.
 ```
 
-# RT03
+# RT03: Return value has no description
 ## Bad
 ```python
 def is_overlapping(self):
