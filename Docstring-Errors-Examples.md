@@ -12,7 +12,8 @@
 - [RT02: The first line of the Returns section should contain only the type, unless multiple values are being returned](#rt02-the-first-line-of-the-returns-section-should-contain-only-the-type-unless-multiple-values-are-being-returned)
 - [RT03: The first line of the Returns section should contain only the type, unless multiple values are being returned](#rt03-return-value-has-no-description)
 - [YD01: No Yields section found](#yd01-no-yields-section-found)
-- [SA04: Missing description for see also](#sa04-missing-description-for-see-also)
+- [EX02: Examples do not pass tests:\n{doctest_log}](#ex02-examples-do-not-pass-testsndoctest_log)
+- [EX03: flake8 error: {error_code} {error_message}{times_happening}](#ex03-flake8-error-error_code-error_messagetimes_happening)
 
 # GL01: Docstring text (summary) should start in the line immediately after the opening quotes (not in the same line, or leaving a blank line in between)
 
