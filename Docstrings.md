@@ -52,15 +52,8 @@ You can find the list of validations in the table below, while you can view the 
 | [EX03](https://github.com/pandanistas/docstring_notebooks/wiki/Docstring-Errors-Examples#ex03-flake8-error-error_code-error_messagetimes_happening)       | flake8 error: {error_code} {error_message}{times_happening}                                                                                                                                         | No                       |
 | EX04       | Do not import {imported_library}, as it is imported automatically for the examples (numpy as np, pandas as pd)                                                                                      | Yes 
 
-
-**Are there validations that have been resolved fully?**
-
-Yes. Many of them have already been fixed in all the pages, and they could be added to the CI so they are not reintroduced again. The list of errors currently validated can be seen at the CI script: https://github.com/pandas-dev/pandas/blob/master/ci/code_checks.sh#L321
-
 **What are the list of pending errors?**
 
 You can view the list of pending errors in the [dashboard](https://github.com/pandanistas/docstring_notebooks). 
 
 Some of them are formatting errors. Some of them makes more sense to work when fixing the content of an object (like adding the description, or objects that simply don't have any documentation).
-
-# Bahasa Indonesia
