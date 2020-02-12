@@ -715,8 +715,85 @@ def mean(self, skipna=True):
 ```
 
 # EX02: Examples do not pass tests:\n{doctest_log}
-## Possible false positives
+To see exactly which test fails, you can run:
+```python
+python scripts/validate_docstrings.py pandas.Series.str.split
 ```
+
+For example you'll see that one of the failed tests is:
+```python
+################################################################################
+################################### Doctests ###################################
+################################################################################
+
+**********************************************************************
+Line 50, in pandas.Series.str.split
+Failed example:
+    s = pd.Series(["this is a regular sentence",
+                   "https://docs.python.org/3/tutorial/index.html",
+                   np.nan])
+Expected:
+    0                       this is a regular sentence
+    1    https://docs.python.org/3/tutorial/index.html
+    2                                              NaN
+    dtype: object
+Got nothing
+```
+
+When you check the docs, it looks like this:
+```python
+    Examples
+    --------
+    >>> s = pd.Series(["this is a regular sentence",
+    ...                "https://docs.python.org/3/tutorial/index.html",
+    ...                np.nan])
+    0                       this is a regular sentence
+    1    https://docs.python.org/3/tutorial/index.html
+    2                                              NaN
+    dtype: object
+```
+
+This docs does not pass the test because, the way it's written, it seems that it is expecting 
+
+```python
+    0                       this is a regular sentence
+    1    https://docs.python.org/3/tutorial/index.html
+    2                                              NaN
+    dtype: object
+```
+
+When we run 
+```python
+    s = pd.Series(["this is a regular sentence",
+                    "https://docs.python.org/3/tutorial/index.html",
+                    np.nan])
+```
+
+Which is false.
+
+For the code to give us the expected output, we need to run `s` separately, by doing
+
+```python
+>>> s
+```
+
+So the new doc should look like this:
+```python
+    Examples
+    --------
+    >>> s = pd.Series(["this is a regular sentence",
+    ...                "https://docs.python.org/3/tutorial/index.html",
+    ...                np.nan])
+
+    >>> s
+    0                       this is a regular sentence
+    1    https://docs.python.org/3/tutorial/index.html
+    2                                              NaN
+    dtype: object
+```
+
+## Possible false positives
+```python
 Line 36, in pandas.Series.plot.line
 Failed example:
     s.plot.line()
