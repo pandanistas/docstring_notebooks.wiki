@@ -746,6 +746,33 @@ Output:
 There are two errors here:
 
 1. flake8 error: E121 continuation line under-indented for hanging indent
+In `pandas.Series.plot.line`, this is the one in:
+```
+...
+            The following example shows the populations for some animals
+            over the years.
+
+            >>> df = pd.DataFrame({
+            ...    'pig': [20, 18, 489, 675, 1776], # CHANGE HERE - should be 4 spaces instead of 3 spaces
+            ...    'horse': [4, 25, 281, 600, 1900] # CHANGE HERE - should be 4 spaces instead of 3 spaces
+            ...    }, index=[1990, 1997, 2003, 2009, 2014])
+            >>> lines = df.plot.line()
+...
+```
+
+It should be:
+```
+...
+            The following example shows the populations for some animals
+            over the years.
+
+            >>> df = pd.DataFrame({
+            ...     'pig': [20, 18, 489, 675, 1776], # CHANGE HERE - should be 4 spaces instead of 3 spaces
+            ...     'horse': [4, 25, 281, 600, 1900] # CHANGE HERE - should be 4 spaces instead of 3 spaces
+            ...    }, index=[1990, 1997, 2003, 2009, 2014])
+            >>> lines = df.plot.line()
+...
+```
 
 2. flake8 error: E123 closing bracket does not match indentation of opening bracket's line
 In `pandas.Series.plot.line`, this is the one in:
@@ -756,9 +783,9 @@ In `pandas.Series.plot.line`, this is the one in:
             over the years.
 
             >>> df = pd.DataFrame({
-            ...    'pig': [20, 18, 489, 675, 1776],
-            ...    'horse': [4, 25, 281, 600, 1900]
-            ...    }, index=[1990, 1997, 2003, 2009, 2014])
+            ...     'pig': [20, 18, 489, 675, 1776],
+            ...     'horse': [4, 25, 281, 600, 1900]
+            ...    }, index=[1990, 1997, 2003, 2009, 2014]) # CHANGE HERE
             >>> lines = df.plot.line()
 ...
 ```
@@ -771,11 +798,28 @@ It should be:
             over the years.
 
             >>> df = pd.DataFrame({
-            ...    'pig': [20, 18, 489, 675, 1776],
-            ...    'horse': [4, 25, 281, 600, 1900]
-            ... }, index=[1990, 1997, 2003, 2009, 2014])
+            ...     'pig': [20, 18, 489, 675, 1776],
+            ...     'horse': [4, 25, 281, 600, 1900]
+            ... }, index=[1990, 1997, 2003, 2009, 2014]) # CHANGE HERE - bracket should match the same indentation level of the line that their opening bracket started on.
             >>> lines = df.plot.line()
 ...
 ```
 
 **Tip** use https://www.flake8rules.com/
+
+Check if you have corrected the errors correctly by re-running:
+```
+python scripts/validate_docstrings.py pandas.Series.plot.line
+```
+
+Output should be:
+```
+################################################################################
+################################## Validation ##################################
+################################################################################
+
+1 Errors found:
+        Examples do not pass tests
+```
+
+Only 1 error left, and this is not related to flake8.
