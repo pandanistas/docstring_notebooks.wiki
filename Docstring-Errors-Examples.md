@@ -14,6 +14,9 @@
 - [YD01: No Yields section found](#yd01-no-yields-section-found)
 - [EX02: Examples do not pass tests:\n{doctest_log}](#ex02-examples-do-not-pass-testsndoctest_log)
 - [EX03: flake8 error: {error_code} {error_message}{times_happening}](#ex03-flake8-error-error_code-error_messagetimes_happening)
+- [SA01: See Also section not found]()
+- [SA04: Missing description for See Also "{reference_name}" reference]()
+- [EX01: No examples section found]()
 
 # GL01: Docstring text (summary) should start in the line immediately after the opening quotes (not in the same line, or leaving a blank line in between)
 
@@ -900,3 +903,62 @@ Output should be:
 ```
 
 Only 1 error left, and this is not related to flake8.
+
+# SA01: See Also section not found
+## Bad
+```python
+def argsort(
+        self, ascending: bool = True, kind: str = "quicksort", *args, **kwargs
+    ) -> np.ndarray:
+        """
+        Return the indices that would sort this array.
+
+        Parameters
+        ----------
+        ascending : bool, default True
+            Whether the indices should result in an ascending
+            or descending sort.
+        kind : {'quicksort', 'mergesort', 'heapsort'}, optional
+            Sorting algorithm.
+        *args, **kwargs:
+            passed through to :func:`numpy.argsort`.
+
+        Returns
+        -------
+        ndarray
+            Array of indices that sort ``self``. If NaN values are contained,
+            NaN values are placed at the end.
+        """
+```
+## Good
+```python
+def argsort(
+        self, ascending: bool = True, kind: str = "quicksort", *args, **kwargs
+    ) -> np.ndarray:
+        """
+        Return the indices that would sort this array.
+
+        Parameters
+        ----------
+        ascending : bool, default True
+            Whether the indices should result in an ascending
+            or descending sort.
+        kind : {'quicksort', 'mergesort', 'heapsort'}, optional
+            Sorting algorithm.
+        *args, **kwargs:
+            passed through to :func:`numpy.argsort`.
+
+        Returns
+        -------
+        ndarray
+            Array of indices that sort ``self``. If NaN values are contained,
+            NaN values are placed at the end.
+
+        See Also
+        --------
+        numpy.argsort : Sorting implementation used internally.
+        """
+```
+
+# SA04: Missing description for See Also "{reference_name}" reference
+# EX01: No examples section found
