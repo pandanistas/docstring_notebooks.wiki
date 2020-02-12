@@ -961,4 +961,76 @@ def argsort(
 ```
 
 # SA04: Missing description for See Also "{reference_name}" reference
+## Bad
+```python
+def isna(self):
+        """
+        Detect missing values
+
+        Missing values (-1 in .codes) are detected.
+
+        Returns
+        -------
+        a boolean array of whether my values are null
+
+        See Also
+        --------
+        isna
+        isnull
+        Categorical.notna
+
+        """
+```
+
+## Good
+```python
+def isna(self):
+        """
+        Detect missing values
+
+        Missing values (-1 in .codes) are detected.
+
+        Returns
+        -------
+        a boolean array of whether my values are null
+
+        See Also
+        --------
+        isna : Top-level isna.
+        isnull : Alias of isna.
+        Categorical.notna : Boolean inverse of Categorical.isna.
+
+        """
+```
 # EX01: No examples section found
+## Bad
+```python
+@staticmethod
+    def _run_os(*args):
+        """
+        Execute a command as a OS terminal.
+
+        Parameters
+        ----------
+        *args : list of str
+            Command and parameters to be executed
+        """
+```
+
+## Good
+```python
+@staticmethod
+    def _run_os(*args):
+        """
+        Execute a command as a OS terminal.
+
+        Parameters
+        ----------
+        *args : list of str
+            Command and parameters to be executed
+
+        Examples
+        --------
+        >>> DocBuilder()._run_os('python', '--version')
+        """
+```
