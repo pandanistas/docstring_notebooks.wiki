@@ -715,5 +715,67 @@ def mean(self, skipna=True):
 ```
 
 # EX02: Examples do not pass tests:\n{doctest_log}
+## Possible false positives
+```
+Line 36, in pandas.Series.plot.line
+Failed example:
+    s.plot.line()
+Expected nothing
+Got:
+    <matplotlib.axes._subplots.AxesSubplot object at 0x10ff55ad0>
+```
 
 # EX03: flake8 error: {error_code} {error_message}{times_happening}
+Say that you run: 
+```
+python scripts/validate_docstrings.py pandas.Series.plot.line
+```
+
+Output:
+```
+################################################################################
+################################## Validation ##################################
+################################################################################
+
+3 Errors found:
+        Examples do not pass tests
+        flake8 error: E121 continuation line under-indented for hanging indent
+        flake8 error: E123 closing bracket does not match indentation of opening bracket's line
+```
+
+There are two errors here:
+
+1. flake8 error: E121 continuation line under-indented for hanging indent
+
+2. flake8 error: E123 closing bracket does not match indentation of opening bracket's line
+In `pandas.Series.plot.line`, this is the one in:
+
+```
+...
+            The following example shows the populations for some animals
+            over the years.
+
+            >>> df = pd.DataFrame({
+            ...    'pig': [20, 18, 489, 675, 1776],
+            ...    'horse': [4, 25, 281, 600, 1900]
+            ...    }, index=[1990, 1997, 2003, 2009, 2014])
+            >>> lines = df.plot.line()
+...
+```
+
+It should be:
+
+```
+...
+           The following example shows the populations for some animals
+            over the years.
+
+            >>> df = pd.DataFrame({
+            ...    'pig': [20, 18, 489, 675, 1776],
+            ...    'horse': [4, 25, 281, 600, 1900]
+            ... }, index=[1990, 1997, 2003, 2009, 2014])
+            >>> lines = df.plot.line()
+...
+```
+
+**Tip** use https://www.flake8rules.com/
