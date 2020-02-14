@@ -8,7 +8,9 @@ docker build .
 
 3. Check the image id by running `docker images`, here's my output:
 ```
-$ docker imagesREPOSITORY                               TAG                 IMAGE ID            CREATED             SIZE
+$ docker images
+
+REPOSITORY                               TAG                 IMAGE ID            CREATED             SIZE
 <none>                                   <none>              79a453eca56e        31 minutes ago      4.43GB
 ```
 My image id is `79a453eca56e`
