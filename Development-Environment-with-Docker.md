@@ -1,7 +1,7 @@
 0. Make sure you have [Docker installed](https://docs.docker.com/install/)
 1. Fork https://github.com/pandas-dev/pandas and clone the repo to your local
 2. Change line https://github.com/pandas-dev/pandas/blob/master/Dockerfile#L5 to your own GitHub username
-2. Build the Docker image by running:
+2. In the root directory of the pandas repository, build the Docker image by running:
 ```
 docker build .
 ```
