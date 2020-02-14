@@ -25,7 +25,7 @@ Here's mine for example:
 docker run --rm -ti -v $HOME/Documents/personal/pandas:/home/pandas 79a453eca56e bash
 ```
 
-4. Go to the pandas directory. In the container, the pandas directory is in `home/pandas`, so run:
+4. Now you're inside the container. You dont need to install anything else because Docker has done everything for you. Now go to the pandas directory. In the container, the pandas directory is in `home/pandas`, so run:
 ```
 cd home/pandas
 ```
