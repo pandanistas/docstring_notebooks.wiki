@@ -18,6 +18,8 @@
 - [SA04: Missing description for See Also "{reference_name}" reference](https://github.com/pandanistas/docstring_notebooks/wiki/Docstring-Errors-Examples#sa04-missing-description-for-see-also-reference_name-reference)
 - [EX01: No examples section found](https://github.com/pandanistas/docstring_notebooks/wiki/Docstring-Errors-Examples#ex01-no-examples-section-found)
 
+More info: https://pandas.io/docs/development/contributing_docstring.html#writing-a-docstring
+
 # GL01: Docstring text (summary) should start in the line immediately after the opening quotes (not in the same line, or leaving a blank line in between)
 
 ## Bad
