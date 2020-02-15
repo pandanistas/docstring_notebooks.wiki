@@ -132,7 +132,7 @@ def duplicated(self, subset=None, keep="first"):
     ...
 ```
 
-Rewriting the docstring might be required.
+Read more about [short summary here](https://pandas.io/docs/development/contributing_docstring.html#section-1-short-summary)
 
 # ES01: No extended summary found
 
